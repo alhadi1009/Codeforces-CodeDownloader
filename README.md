@@ -130,12 +130,9 @@ Follow these steps to run the application locally.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd CS50
+git clone https://github.com/alhadi1009/Codeforces-CodeDownloader.git
+cd Codeforces-CodeDownloader
 ```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with the actual GitHub repository URL.
-
 ### 2. Install the dependencies
 
 Make sure Python is installed. Then install the required packages:
