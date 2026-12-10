@@ -1,0 +1,146 @@
+body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background:
+       white;
+  
+}
+.CFBar{
+   background: #1004ec; 
+   width: 10%;
+   border-radius: 5px;
+    
+    
+
+}
+#Yellow{
+background-color: #FACC15;
+}
+.CLR{
+    margin: 0%;
+    background-color: red;
+}
+label:not(#checkbox){
+    display: block;
+}
+input:not(#checkboxinput){
+    width: 100%;
+    font-size: x-large;
+    border: rgba(0, 0, 0, 0.625) solid 2px;
+    border-radius: 10px;
+   
+}
+button{
+     width: 70%;
+font-size: x-large;
+    border: rgba(0, 0, 0, 0.625) solid 2px;
+    border-radius: 10px;
+    background-color: #3B82F6;
+    box-shadow:0 4px 20px black ;
+    cursor: pointer;
+   
+}
+#Red{
+  background-color: red;
+  
+}
+#Blue{
+    background-color: blue;
+}
+.alignment{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    
+}
+
+.alignmentwidth{
+    width: 40%;
+
+}
+#bodydiff{
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color:white;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 15px;
+   box-shadow: 0 4px 15px black;
+   
+    
+}
+@media (min-width: 600px){
+    #bodydiff{
+        width: 40%;
+        padding-top:5px ;
+        
+
+         
+      
+    }
+    .margination{
+     display: flex;
+    justify-content: center;
+       
+    }
+    body{
+         background: linear-gradient(105deg, #1EC8E8 0%, #5B7CFA 45%, #A855F7 75%, #E838F5 100%);
+    min-height: 100vh;
+    }
+   
+}
+.alinmentmap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.margination{
+    margin-top: 0%;
+    margin-bottom: 2%;
+}
+.divspace{
+margin: 10px;
+}
+.btnclass{
+    display: flex;
+    justify-content: center;
+   
+}
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563EB;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.decorate{
+    font-weight: bold;
+    font-size: large;
+}
+.card{
+    border: solid rgba(16, 35, 244, 0.32) 2px;
+        box-shadow:0 4px 20px black ;
+        border-radius: 20px;
+background-color: antiquewhite;        
+
+}
+.card>h1{
+   color: #686868;
+   
+
+}
+.video-container{
+   display: flex;
+   justify-content: center;
+}
+#error{
+    color: red;
+    background-color: black;
+    font-size: xx-large;
+    font-weight: lighter;
+    border-radius: 10%;
+}

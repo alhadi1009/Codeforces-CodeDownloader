@@ -1,0 +1,68 @@
+{% extends "CF_CodeDownloader/layout.html" %}
+{% block title %}
+Registration.
+{% endblock %}
+
+{% block body %}
+
+
+
+<div id="bodydiff">
+    <div class="margination" id="error">
+        {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+
+    <div>
+        <h1 class="margination">CF CodeDownloader</h1>
+    </div>
+    <div class="alinmentmap">
+        <div class="alignment alignmentwidth">
+            <span id="Yellow" class="CFBar ">&nbsp;</span>&nbsp;
+            <span id="Blue" class="CFBar">&nbsp;</span>&nbsp;
+            <span id="Red" class="CFBar">&nbsp;</span>
+        </div>
+    </div>
+    <div>
+        <form action="{% url 'logindata' %}" method="post">
+            {% csrf_token %}
+            <div class="divspace">
+                <label class="lebel" for="handle">Handle</label>
+                <input type="text" placeholder="Write your Codeforces Handle." name="handle">
+            </div>
+            
+            
+            
+            <div class="btnclass">
+                <button type="submit">Continue</button>
+            </div>
+        </form>
+
+        <div class="decorate">
+            <P>Don't have an account? <a href="{% url 'signin' %}">Register here</a></P>
+        </div>
+
+        <div class="card">
+            <h1>&nbsp;Setup Guide & How It Works 👇</h1>
+
+            <div class="video-container">
+                <div id="Flex">
+                    <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen> </iframe>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

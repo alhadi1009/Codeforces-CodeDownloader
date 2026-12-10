@@ -1,0 +1,126 @@
+{% extends "CF_CodeDownloader/layout3.html" %}
+{% block title %}
+ProblemSets
+{% endblock %}
+{% block body %}
+<form id="csrf-form" style="display:none;">
+    {% csrf_token %}
+</form>
+<div>
+    <div class="subbanner">
+    <div class="banner">
+        
+        <div class="logoOne">
+            <div class="cf-logo">
+                <span class="bar yellow"></span>
+                <span class="bar blue"></span>
+                <span class="bar red"></span>
+            </div>
+            <div class="logoTwo">
+                
+                    <h1>Codeforces</h1>
+
+                
+                
+                    <h3>Your Accepted Problems</h3>
+               
+            </div>
+        </div>
+        <div>
+            <p>🏆 Total Problems :{{ localStore.items|length }}</p>
+        </div>
+    </div>
+    </div>
+<table class="TableDecorator">
+    <tr class="TableDecoratorHead colors">
+        <th class="TableDecoratorHead">Problem Name</th>
+        <th class="TableDecoratorHead">Rating</th>
+        <th class="TableDecoratorHead">Download As PDF</th>
+        <th class="TableDecoratorHead">Count of File</th>
+        <th class="TableDecoratorHead">Download As File</th>
+        <th class="TableDecoratorHead">Count of File</th>
+        <th class="TableDecoratorHead">Notes</th>
+    </tr>
+    {% for key,problems in localStore.items %}
+    
+    
+
+    <tr>
+        <td class="TableDecoratordata">&lt;/&gt;&nbsp;&nbsp;{{ problems.problem.name }}</td>
+        <td class="TableDecoratordata">{{ problems.problem.rating }}</td>
+        <td class="TableDecoratordata cursors cntpdf" data-Code-Pdf="{{ problems.sourceBase64 }}" data-Problem-Name="{{ problems.problem.name }}" data-downname="{{ problems.problem.contestId }}_{{ problems.problem.index }}" data-pdf-url="{% url 'pdf' %}"><svg
+                xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+        
+                <circle cx="12" cy="12" r="10" stroke="#000000" stroke-width="2" />
+        
+                <path d="M12 7V15" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+        
+                <path d="M8.5 11.5L12 15L15.5 11.5" stroke="#000000" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg></td>
+
+        <td class="TableDecoratordata" data-id="{{ problems.id }}" data-issave="{{ save }}">
+            {% if problems.CountPDF > 0 %}
+            {{ problems.CountPDF }}
+            {% else %}
+        0{% endif %}
+        </td>
+
+        <td class="TableDecoratordata cursors cntfile" data-Code-File="{{ problems.sourceBase64 }}" data-downname="{{ problems.problem.contestId }}_{{ problems.problem.index }}" data-file-url="{% url 'file' %}" data-language="{{ problems.programmingLanguage }}"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+        
+            <circle cx="12" cy="12" r="10" stroke="#000000" stroke-width="2" />
+        
+            <path d="M12 7V15" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+        
+            <path d="M8.5 11.5L12 15L15.5 11.5" stroke="#000000" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg></td>
+
+        <td class="TableDecoratordata" data-id="{{ problems.id }}" data-issave="{{ save }}">{% if problems.CountFile > 0 %}
+            {{ problems.CountFile }}
+            {% else %}
+            0{% endif %}
+        </td>
+
+        <td class="TableDecoratordata cursors addnote" data-Code="{{ problems.id }}" data-issave="{{ save }}"><svg xmlns="http://www.w3.org/2000/svg" width="100"
+                height="70" viewBox="0 0 100 70" fill="none">
+                <rect x="38" y="4" width="24" height="24" rx="4" stroke="#808080" stroke-width="2" />
+                <path d="M43 12H57" stroke="#808080" stroke-width="2" stroke-linecap="round" />
+                <path d="M43 17H53" stroke="#808080" stroke-width="2" stroke-linecap="round" />
+                <path d="M43 22H50" stroke="#808080" stroke-width="2" stroke-linecap="round" />
+                <text x="50" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14"
+                    fill="#7545FA">Add Note</text>
+            </svg></td>
+    </tr>
+    {% endfor %}
+    <div id="notesPopup" class="hidden"></div>
+
+</table>
+<div class="Hidden">
+    {% if page != '1' %}
+    <form method="POST" action="{% url 'problemDetails' %}?page={{ page|add:'-1' }}">
+        {% csrf_token %}
+        <input type="hidden" name="Handle" value="{{ Handle }}">
+        <input type="hidden" name="apiKey" value="{{ ApiKey }}">
+        <input type="hidden" name="apiSecret" value="{{ ApiSecret }}">
+        <input type="hidden" name="isSave" value="{{ save }}">
+
+        <button type="submit" class="btnclass">PREVIOUS.</button>
+    </form>
+    {% endif %}
+    <form method="POST" action="{% url 'problemDetails' %}?page={{ page|add:'1' }}">
+        {% csrf_token %}
+        <input type="hidden" name="Handle" value="{{ Handle }}">
+        <input type="hidden" name="apiKey" value="{{ ApiKey }}">
+        <input type="hidden" name="apiSecret" value="{{ ApiSecret }}">
+        <input type="hidden" name="isSave" value="{{ save }}">
+
+
+
+        <button type="submit" class="btnclass">NEXT.</button>
+    </form>
+</div>
+</div>
+
+
+{% endblock %}

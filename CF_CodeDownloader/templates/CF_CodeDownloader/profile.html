@@ -1,0 +1,51 @@
+{% extends "CF_CodeDownloader/layout1.html" %}
+{% block title %}
+Profile.
+{% endblock %}
+
+{% block body %}
+<div class="decoration">
+<div style="min-height:200px; line-height:200px; text-align:center;">
+    <img id="imgid" src="https://codeforces.com/{{ userInformation.result.0.avatar|cut:'https://' }}" alt="Your Avatar"
+        style="margin:auto; vertical-align:middle; display:inline-block;"
+        onerror="this.onerror=null; this.src='{{ userInformation.result.0.avatar }}';">
+</div>
+<div>
+    <h1 class="NameMid"><span class="NameOrganize">Handle Name : {{userInformation.result.0.handle}}</span> </h1>
+</div>
+<div class="first">
+
+<div class="second">
+    <h2>Total Contest Count <span class="valueDecoration">{{ userRating.result|length }}</span></h2>
+</div>
+<div class="second">
+    <h2>Total Problem Count <span class="valueDecoration">{{ totalProblemCount }}</span></h2>
+</div>
+<div class="second">
+    <div><h2>Current Rating <span class="valueDecoration">{{ userInformation.result.0.rating }}</span></h2></div>
+    <hr>
+        <div>
+            <h2>Current Rating <span class="valueDecoration">{{ userInformation.result.0.maxRating }}</span></h2>
+        </div>
+
+</div>
+</div>
+<div class="NameMid">
+    <form method="POST" action="{% url 'problemDetails' %}?page=1">
+        {% csrf_token %}
+        <input type="hidden" name="Handle" value="{{ Handle }}">
+        <input type="hidden" name="apiKey" value="{{ ApiKey }}">
+        <input type="hidden" name="apiSecret" value="{{ ApiSecret }}">
+        <input type="hidden" name="isSave" value="{{ save }}">
+
+    
+        <button type="submit" class="btnclass">All_Downloads.</button>
+    </form>
+   
+</div>
+
+</div>
+
+
+
+{% endblock %}
