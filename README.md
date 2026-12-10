@@ -204,9 +204,9 @@ Possible future improvements include stronger protection for stored API credenti
 
 A demonstration of Codeforces CodeDownloader will be available on YouTube.
 
-[Watch the Project Demonstration](YOUR_YOUTUBE_VIDEO_URL)
+[Watch the Project Demonstration](https://www.youtube.com/watch?v=xdITEW6pEjk)
 
-Replace `YOUR_YOUTUBE_VIDEO_URL` with the actual YouTube video link after uploading the project demonstration.
+Replace `https://www.youtube.com/watch?v=xdITEW6pEjk` with the actual YouTube video link after uploading the project demonstration.
 
 ## Author
 
