@@ -140,8 +140,27 @@ Make sure Python is installed. Then install the required packages:
 ```bash
 python -m pip install -r requirements.txt
 ```
+### 3. Configure Environment Variables
 
-### 3. Apply database migrations
+The application uses environment variables to keep sensitive configuration values, such as the Django secret key, outside the source code.
+
+Create a `.env` file in the project's root directory (the same directory as `manage.py`) and add the following variable:
+
+```env
+DJANGO_SECRET_KEY=your-generated-secret-key
+```
+
+Generate a new Django secret key using the following command:
+
+```bash
+python manage.py shell -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Replace `your-generated-secret-key` with the generated key.
+
+Make sure the `.env` file is not committed to the public GitHub repository. Each user should generate and use their own secret key.
+
+### 4. Apply database migrations
 
 Create the database tables using Django migrations:
 
@@ -149,7 +168,7 @@ Create the database tables using Django migrations:
 python manage.py migrate
 ```
 
-### 4. Start the development server
+### 5. Start the development server
 
 Run the following command:
 
@@ -157,7 +176,7 @@ Run the following command:
 python manage.py runserver
 ```
 
-### 5. Open the application
+### 6. Open the application
 
 Open a web browser and visit:
 
@@ -199,7 +218,7 @@ Possible future improvements include stronger protection for stored API credenti
 
 ## Demo Video
 
-A demonstration of Codeforces CodeDownloader will be available on YouTube.
+A demonstration of Codeforces CodeDownloader is available on YouTube.
 
 [Watch the Project Demonstration](https://www.youtube.com/watch?v=xdITEW6pEjk)
 
