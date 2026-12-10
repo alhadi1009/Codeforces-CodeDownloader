@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log('hello world!');
 
     document.querySelectorAll(".cntpdf").forEach((parameter) => {
 
@@ -39,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     setTimeout(() => URL.revokeObjectURL(url), 5000);
                     const counter = this.nextElementSibling;
-                    console.log(counter)
                     counter.innerHTML = parseInt(counter.innerHTML.trim()) + 1;
                     //Add patch method for  update your server ;
                     if(counter.dataset.issave ==='True')
@@ -113,7 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     setTimeout(() => URL.revokeObjectURL(url), 5000);
                     const counter = this.nextElementSibling;
-                    console.log(counter)
                     counter.innerHTML = parseInt(counter.innerHTML.trim()) + 1;
                     //Add patch method for  update your server ;
                     if (counter.dataset.issave === 'True') {
@@ -142,11 +139,9 @@ document.querySelectorAll('.addnote').forEach((paramater)=>{
     {
         paramater.addEventListener('click', function () {
             const subId = this.dataset.code;
-            console.log(subId);
             fetch(`/gateNotes/${this.dataset.code}/`).then(response => response.json())
                 .then(result => {
-                    //write next code
-                    console.log(result)
+                    
 
 
                     const popup = document.querySelector('#notesPopup');
@@ -204,7 +199,6 @@ document.querySelectorAll('.addnote').forEach((paramater)=>{
                     document.querySelector("#editForm").addEventListener('submit', function (e) {
 
                         e.preventDefault();
-                        console.log("Working!");
 
                         if (document.querySelector("#editarea").value != "") {
                             const div = document.createElement('div');
@@ -233,7 +227,6 @@ document.querySelectorAll('.addnote').forEach((paramater)=>{
                             div.append(div2);
 
                             previousNotes.appendChild(div);
-                            // call api for post 
 
                             fetch(`/collectNotes/`, {
                                 method: 'POST',

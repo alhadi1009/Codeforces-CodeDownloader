@@ -68,7 +68,6 @@ def FetchForm(request):
     timeout=15
 )
                 userInformation = response.json()
-                print(UserInformation)
             except requests.RequestException:
                 messages.error(request, "Handle May be Wrong!")
 
@@ -109,8 +108,7 @@ def FetchForm(request):
                     'save':'False',
                 })                  
             else:
-                # write here next extended from.
-                print(saveCredentials)
+                
                 if  UserInformation.objects.filter(handle=handle).exists():
                     UserInformation.objects.filter(handle=handle).delete()
                 UserInformation.objects.create(
@@ -131,7 +129,6 @@ def FetchForm(request):
 
 
         else:
-            print("API Error:", data.get("comment"))
             messages.error(request, "Credentials May be Wrong !")
 
             return HttpResponseRedirect(reverse("signin"))
@@ -142,12 +139,8 @@ def Downloadcode(request):
     apiKey =request.POST.get('apiKey')
     apiSecret =request.POST.get('apiSecret')
     save = request.POST.get('isSave')
-    print(save)
-    print("Handle:", repr(handle))
-    print("API Key:", repr(apiKey))
-    print("API Secret exists:", bool(apiSecret))
+    
     page = request.GET.get('page')
-    print(page)
     current_time = str(int(time.time()))
     rand = str(secrets.randbelow(900000) + 100000)
 
@@ -186,7 +179,6 @@ def Downloadcode(request):
             if unique not in localStore:
                 localStore[unique] = sub
                 tempstore.append(sub['id'])
-                print(sub['id'])
                 if save == 'True' and not SubmissionInformation.objects.filter(Id=sub['id']).exists():
                     SubmissionInformation.objects.create(
             userConfirm=UserInformation.objects.get(handle=handle),
@@ -236,7 +228,6 @@ def LoginData(request):
         timeout=15
     )
         userInformations = response.json()
-        print(userInformations)
     except requests.RequestException:
         messages.error(request, "CF server Error!")
     
@@ -304,7 +295,6 @@ class CodePDF(FPDF):
 
         self.add_footer()
         self.output("test.pdf")
-        print("hi hai ")
 
         return self.output()
 def CodeAsPDF(request):
@@ -316,16 +306,13 @@ def CodeAsPDF(request):
 
         pdf = CodePDF()
         pdf_data = pdf.create(code, name)
-        print("PDF DATA:", pdf_data[:20])
-        print("PDF SIZE:", len(pdf_data))
+        
 
         response = HttpResponse(
         bytes(pdf_data),
         content_type='application/pdf'
     )
-        print(response.content[:20])
-        print(response.content[-20:])
-        print(len(response.content))
+       
 
         return response
 
@@ -353,8 +340,6 @@ def CodeAsFILE(request):
         extension = "js"
     elif language.startswith("C"):
         extension = "c"
-    print(language)
-    print(extension)    
 
     response = HttpResponse(code, content_type='text/plain')
     response['X-File-Extension'] = extension
@@ -370,7 +355,6 @@ def PDFCount(request):
     val.CountPDF += 1
     val.save()
 
-    print(val.CountPDF)
 
     return JsonResponse({'success': True})
 @csrf_exempt
